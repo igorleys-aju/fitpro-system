@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "public": true,
+  "routes": [
+    {
+      "src": "/css/(.*)",
+      "headers": { "cache-control": "s-maxage=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "/js/(.*)",
+      "headers": { "cache-control": "s-maxage=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "/config/(.*)",
+      "headers": { "cache-control": "no-cache" },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ]
+}
